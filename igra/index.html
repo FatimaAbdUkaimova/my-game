@@ -1,0 +1,136 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Джин Рамми</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=DM+Sans:wght@300;400;500&display=swap"
+      rel="stylesheet"
+    />
+    <style></style>
+    <link rel="stylesheet" href="./style.css" />
+  </head>
+  <body>
+    <div class="header">
+      <h1>Джин <span>Рамми</span></h1>
+      <div class="header-line"></div>
+    </div>
+
+    <div class="table-wrap">
+      <div class="score-bar">
+        <div class="player-info">
+          <div class="player-name">Вы</div>
+          <div class="score-label">очки</div>
+          <div class="player-score" id="p-score">0</div>
+        </div>
+        <div class="round-badge" id="round-badge">
+          Раунд 1
+          <small id="phase-text">Ваш ход</small>
+        </div>
+        <div class="player-info" style="align-items: flex-end">
+          <div class="player-name">ИИ</div>
+          <div class="score-label">очки</div>
+          <div class="player-score" id="ai-score">0</div>
+        </div>
+      </div>
+
+      <div class="zone-label">Рука ИИ — <span id="ai-count">10</span> карт</div>
+      <div class="hand-zone" id="ai-hand"></div>
+
+      <div class="center-area">
+        <div class="pile-slot" onclick="drawFromDiscard()">
+          <div class="pile-label">Сброс</div>
+          <div class="discard-slot" id="discard-slot">
+            <span style="color: rgba(255, 255, 255, 0.18); font-size: 0.65rem"
+              >пусто</span
+            >
+          </div>
+        </div>
+
+        <div class="center-mid">
+          <div class="ai-thinking" id="ai-thinking">
+            <div class="ai-dot"></div>
+            <div class="ai-dot"></div>
+            <div class="ai-dot"></div>
+            <span>ИИ думает</span>
+          </div>
+          <div class="turn-indicator" id="turn-ind">
+            <div class="turn-dot"></div>
+            <span>ваш ход</span>
+          </div>
+        </div>
+
+        <div class="pile-slot" onclick="drawFromDeck()">
+          <div class="pile-label">Колода</div>
+          <div class="deck-card" id="deck-card">
+            <div class="deck-count-badge" id="deck-count">32</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="info-strip">
+        <div class="dw-badge" id="dw-badge">
+          Мусор: <strong id="dw-val">0</strong> очков
+        </div>
+        <div class="msg-box" id="msg">Выберите карту из колоды или сброса</div>
+      </div>
+
+      <div class="actions">
+        <button
+          class="btn btn-knock"
+          id="btn-knock"
+          onclick="doKnock()"
+          disabled
+        >
+          ✊ Нокаут
+        </button>
+        <button class="btn btn-gin" id="btn-gin" onclick="doGin()" disabled>
+          🃏 Джин!
+        </button>
+        <button class="btn btn-new" onclick="startGame()">↺ Новая игра</button>
+      </div>
+
+      <div class="zone-label" style="margin-top: 10px">
+        Ваша рука
+        <span style="font-size: 0.52rem; color: rgba(255, 255, 255, 0.2)"
+          >— нажмите карту чтобы выбрать, ещё раз — чтобы выбросить</span
+        >
+      </div>
+      <div class="hand-zone" id="player-hand"></div>
+    </div>
+
+    <button class="rules-toggle" onclick="toggleRules()">? Правила</button>
+    <div class="rules-panel" id="rules-panel">
+      <h3>Как играть</h3>
+      <ul>
+        <li>Берите карту из <b>колоды</b> или <b>сброса</b></li>
+        <li>Затем <b>выбросьте</b> одну карту</li>
+        <li>
+          Собирайте <b>сеты</b> (3+ одного ранга) или <b>стриты</b> (3+ одной
+          масти подряд)
+        </li>
+        <li><b>Нокаут</b> — мусор ≤ 10 очков</li>
+        <li><b>Джин</b> — мусор 0 очков (+20 бонус)</li>
+        <li>Победа при <b>100+ очках</b></li>
+      </ul>
+    </div>
+
+    <div class="overlay" id="overlay">
+      <div class="overlay-card">
+        <h2 id="ov-title">Джин Рамми</h2>
+        <div class="ov-sub" id="ov-sub">Классическая карточная игра</div>
+        <div class="ov-score" id="ov-score"></div>
+        <button
+          class="btn btn-gin"
+          id="ov-btn"
+          onclick="startGame()"
+          style="padding: 12px 38px; font-size: 0.95rem"
+        >
+          Начать игру
+        </button>
+      </div>
+    </div>
+    <script src="./igra.js"></script>
+  </body>
+</html>
